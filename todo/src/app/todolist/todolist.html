@@ -1,0 +1,58 @@
+
+<div class = "container">
+    <h1>To-Do Application</h1>
+<hr>
+    <form (ngSubmit)="OnSubmit(taskForm)" #taskForm="ngForm">
+  <div class="form-group">
+    <label for="Task">Task</label>
+    <input type="text" 
+    class="form-control"
+     id="Task" placeholder="Enter Task"
+      ngModel name="task" 
+      required>
+   
+  </div>
+  <div class="form-group">
+    <label for="Date">Date</label>
+    <input type="date" class="form-control" id="Date" ngModel name="date" required>
+    
+  </div>
+ <div class="d-flex align-items-center gap-2 mt-2">
+  <button 
+    [disabled]="!taskForm.valid"
+    type="submit" 
+    id="submit-button"
+    class="btn btn-primary">
+    Submit
+  </button>
+  <small
+    *ngIf="taskForm.invalid && (taskForm.touched || taskForm.submitted)"
+    class="form-text text-danger"
+    id="errormessage"
+    style="margin-left: 10px;"
+  >
+    All fields are required
+  </small>
+</div>
+</form>
+
+<hr> 
+<table class="table">
+  <thead>
+    <tr>
+       <th scope="col">Task</th>
+       <th scope="col">Deadline</th>
+      <th scope="col">Complete</th>
+      <th scope="col">Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let t of taskArray; index as i">
+      <td>{{t.taskname}}</td>
+      <td>{{t.deadline}}</td>
+      <td><input (change)="onCheck(i)" type="checkbox" id="myCheckbox1" aria-label="Checkbox for following text input"></td>
+      <td><button class = "btn btn-danger btn-sm" (click)="onDelete(i)">Delete</button></td>
+    </tr>
+    </tbody>
+</table>
+</div>
